@@ -1,0 +1,27 @@
+{
+  "version_jenkins": "2.580.2",
+  "proyecto": "Gestor-de-tareas",
+  "repositorio": "https://github.com/xChichoTop/DevelopingGeek",
+  "rama": "entrega-3-semanas-7-8",
+  "commit": "056c6710b8ab500dd1c6f6684b404e38915dbd39",
+  "ruta": "Jenkinsfile",
+  "ejecucion": 1,
+  "fecha_utc_ms": 1798475226730,
+  "duracion_ms": 171637,
+  "resultado": "SUCCESS",
+  "aprobadas": 14,
+  "fallidas": 0,
+  "omitidas": 0,
+  "archivos": [
+    "reportes/caida.json",
+    "reportes/contenedores.log",
+    "reportes/junit-caida.xml",
+    "reportes/junit-persistencia.xml",
+    "reportes/junit.xml",
+    "reportes/persistencia.json",
+    "reportes/proyecto.txt",
+    "reportes/registro-persistencia.json",
+    "reportes/resultados.json",
+    "reportes/servicios.txt"
+  ]
+}

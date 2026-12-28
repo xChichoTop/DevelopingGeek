@@ -1,0 +1,24 @@
+{
+  "entorno": "Ejecución local con Docker del archivo .travis.yml, sin agente alojado de Travis CI",
+  "commit": "056c6710b8ab500dd1c6f6684b404e38915dbd39",
+  "inicio_utc": "2026-12-28T16:30:20.870533+00:00",
+  "pasos": [
+    {
+      "fase": "before_script",
+      "comando": "docker version",
+      "codigo": 0
+    },
+    {
+      "fase": "before_script",
+      "comando": "docker compose version",
+      "codigo": 0
+    },
+    {
+      "fase": "script",
+      "comando": "sh ci/integrar.sh",
+      "codigo": 0
+    }
+  ],
+  "fin_utc": "2026-12-28T16:33:04.026581+00:00",
+  "resultado": "APROBADA"
+}

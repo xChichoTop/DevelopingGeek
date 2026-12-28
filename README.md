@@ -58,3 +58,7 @@ Guardar y ejecutar **Build Now**. Jenkins muestra las etapas, publica JUnit y ar
 | Jenkins no encuentra el archivo | Revisar la rama, la ruta en la raíz y el identificador del cambio descargado. |
 | Docker falla al construir la imagen | Verificar `docker version`, `docker compose version`, la conexión del agente y el acceso a las imágenes y dependencias. |
 | La tarea desapareció al reiniciar | Revisar el proyecto, el volumen y el uso de AOF. Volver a conectar el volumen original si sigue disponible. |
+
+## Resultados de la entrega final
+
+La [ejecución de Jenkins y las pruebas en Docker](evidencias/README.md) corresponden a la versión 056c671. Los resultados distinguen las pruebas ejecutadas en el laboratorio de la disponibilidad de cada plataforma externa.

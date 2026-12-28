@@ -1,0 +1,3 @@
+NAME                                IMAGE                                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+gestor-ci-1798475421-1924-datos-1   redis:7.4-alpine                           "docker-entrypoint.s…"   datos     19 seconds ago   Up 17 seconds (healthy)   6379/tcp
+gestor-ci-1798475421-1924-web-1     gestor-pruebas:gestor-ci-1798475421-1924   "gunicorn --bind 0.0…"   web       19 seconds ago   Up 9 seconds (healthy)    5000/tcp

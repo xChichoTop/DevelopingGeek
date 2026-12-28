@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="HTTP y Redis" tests="12" failures="0" errors="0" timestamp="2026-12-28T16:31:58.606072+00:00">
+  <testcase classname="Integracion" name="test_01_interfaz_disponible" time="0.70818" />
+  <testcase classname="Integracion" name="test_02_salud_y_conteo_reales" time="0.370874" />
+  <testcase classname="Integracion" name="test_03_rechazar_titulo_vacio" time="0.391912" />
+  <testcase classname="Integracion" name="test_04_rechazar_mas_de_120_caracteres" time="0.205488" />
+  <testcase classname="Integracion" name="test_05_eliminar_espacios_en_extremos" time="0.244393" />
+  <testcase classname="Integracion" name="test_06_aceptar_limite_de_120_caracteres" time="0.220549" />
+  <testcase classname="Integracion" name="test_07_crear_por_http_y_leer_en_redis" time="0.400648" />
+  <testcase classname="Integracion" name="test_08_consultar_tarea_en_interfaz" time="0.396483" />
+  <testcase classname="Integracion" name="test_09_escapar_html" time="0.554539" />
+  <testcase classname="Integracion" name="test_10_eliminar_tarea_por_http" time="0.77482" />
+  <testcase classname="Integracion" name="test_11_eliminar_identificador_inexistente" time="0.395233" />
+  <testcase classname="Integracion" name="test_12_rechazar_solicitud_mayor_a_4096_bytes" time="0.220598" />
+</testsuite>

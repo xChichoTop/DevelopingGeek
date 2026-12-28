@@ -1,0 +1,81 @@
+{
+  "fecha_utc": "2026-12-28T16:31:58.606072+00:00",
+  "url": "http://127.0.0.1:5000",
+  "total": 12,
+  "fallas": 0,
+  "errores": 0,
+  "pruebas": [
+    {
+      "prueba": "__main__.Integracion.test_01_interfaz_disponible",
+      "resultado": "APROBADA",
+      "segundos": 0.70818,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_02_salud_y_conteo_reales",
+      "resultado": "APROBADA",
+      "segundos": 0.370874,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_03_rechazar_titulo_vacio",
+      "resultado": "APROBADA",
+      "segundos": 0.391912,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_04_rechazar_mas_de_120_caracteres",
+      "resultado": "APROBADA",
+      "segundos": 0.205488,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_05_eliminar_espacios_en_extremos",
+      "resultado": "APROBADA",
+      "segundos": 0.244393,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_06_aceptar_limite_de_120_caracteres",
+      "resultado": "APROBADA",
+      "segundos": 0.220549,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_07_crear_por_http_y_leer_en_redis",
+      "resultado": "APROBADA",
+      "segundos": 0.400648,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_08_consultar_tarea_en_interfaz",
+      "resultado": "APROBADA",
+      "segundos": 0.396483,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_09_escapar_html",
+      "resultado": "APROBADA",
+      "segundos": 0.554539,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_10_eliminar_tarea_por_http",
+      "resultado": "APROBADA",
+      "segundos": 0.77482,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_11_eliminar_identificador_inexistente",
+      "resultado": "APROBADA",
+      "segundos": 0.395233,
+      "detalle": ""
+    },
+    {
+      "prueba": "__main__.Integracion.test_12_rechazar_solicitud_mayor_a_4096_bytes",
+      "resultado": "APROBADA",
+      "segundos": 0.220598,
+      "detalle": ""
+    }
+  ]
+}

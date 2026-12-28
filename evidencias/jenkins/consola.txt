@@ -1,0 +1,244 @@
+Started by user johan
+Obtained Jenkinsfile from git https://github.com/xChichoTop/DevelopingGeek.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in [directorio de prueba]/tmp/ci/home/workspace/Gestor-de-tareas
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-28T16:27:17.450Z] Timeout set to expire in 35 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Código de GitHub)
+[Pipeline] deleteDir
+[Pipeline] checkout
+[2026-12-28T16:27:17.741Z] Selected Git installation does not exist. Using Default
+[2026-12-28T16:27:17.741Z] The recommended git tool is: NONE
+[2026-12-28T16:27:17.741Z] No credentials specified
+[2026-12-28T16:27:17.743Z] Cloning the remote Git repository
+[2026-12-28T16:27:17.744Z] Cloning repository https://github.com/xChichoTop/DevelopingGeek.git
+[2026-12-28T16:27:17.745Z]  > git init [directorio de prueba]/tmp/ci/home/workspace/Gestor-de-tareas # timeout=10
+[2026-12-28T16:27:17.755Z] Fetching upstream changes from https://github.com/xChichoTop/DevelopingGeek.git
+[2026-12-28T16:27:17.755Z]  > git --version # timeout=10
+[2026-12-28T16:27:17.762Z]  > git --version # 'git version 2.56.1'
+[2026-12-28T16:27:17.762Z]  > git fetch --tags --force --progress -- https://github.com/xChichoTop/DevelopingGeek.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-28T16:27:21.354Z]  > git config remote.origin.url https://github.com/xChichoTop/DevelopingGeek.git # timeout=10
+[2026-12-28T16:27:21.362Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-28T16:27:21.372Z] Avoid second fetch
+[2026-12-28T16:27:21.374Z]  > git rev-parse refs/remotes/origin/entrega-3-semanas-7-8^{commit} # timeout=10
+[2026-12-28T16:27:21.383Z] Checking out Revision 056c6710b8ab500dd1c6f6684b404e38915dbd39 (refs/remotes/origin/entrega-3-semanas-7-8)
+[2026-12-28T16:27:21.388Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-28T16:27:21.396Z]  > git checkout -f 056c6710b8ab500dd1c6f6684b404e38915dbd39 # timeout=10
+[2026-12-28T16:27:21.408Z] Commit message: "ci: integrar Flask y Redis con pruebas de indisponibilidad y persistencia"
+[2026-12-28T16:27:21.412Z] First time build. Skipping changelog.
+[Pipeline] sh
+[2026-12-28T16:27:21.752Z] + git rev-parse HEAD
+[2026-12-28T16:27:21.752Z] 056c6710b8ab500dd1c6f6684b404e38915dbd39
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Imagen y servicios)
+[Pipeline] sh
+[2026-12-28T16:27:22.136Z] + sh ci/integrar.sh preparar
+[2026-12-28T16:27:22.136Z] Docker Engine 28.5.2
+[2026-12-28T16:27:22.136Z] Docker Compose version v5.8.0
+[2026-12-28T16:27:22.387Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-28T16:27:22.387Z]             BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+[2026-12-28T16:27:22.387Z]             environment-variable.
+[2026-12-28T16:27:22.387Z] 
+[2026-12-28T16:27:22.387Z] Sending build context to Docker daemon  1.208MB
+[2026-12-28T16:27:22.387Z] 
+[2026-12-28T16:27:22.638Z] Step 1/11 : FROM python:3.12-slim
+[2026-12-28T16:27:22.638Z]  ---> 723f5e668f12
+[2026-12-28T16:27:22.638Z] Step 2/11 : WORKDIR /app
+[2026-12-28T16:27:22.639Z]  ---> Running in 1770c5dafe4c
+[2026-12-28T16:27:22.889Z]  ---> Removed intermediate container 1770c5dafe4c
+[2026-12-28T16:27:23.141Z]  ---> dedf82f6e981
+[2026-12-28T16:27:23.141Z] Step 3/11 : COPY requirements.txt .
+[2026-12-28T16:27:23.392Z]  ---> 9ffe97e97237
+[2026-12-28T16:27:23.392Z] Step 4/11 : COPY ci/paquetes/ /tmp/paquetes/
+[2026-12-28T16:27:23.644Z]  ---> b04c9f09f5f2
+[2026-12-28T16:27:23.644Z] Step 5/11 : RUN if ls /tmp/paquetes/*.whl >/dev/null 2>&1; then         pip install --no-index --find-links=/tmp/paquetes -r requirements.txt;     else pip install --no-cache-dir -r requirements.txt; fi     && useradd --create-home estudiante
+[2026-12-28T16:27:23.895Z]  ---> Running in deafc2d7667f
+[2026-12-28T16:27:55.842Z] Looking in links: /tmp/paquetes
+[2026-12-28T16:27:55.842Z] Processing /tmp/paquetes/flask-3.1.2-py3-none-any.whl (from -r requirements.txt (line 1))
+[2026-12-28T16:27:55.842Z] Processing /tmp/paquetes/redis-6.4.0-py3-none-any.whl (from -r requirements.txt (line 2))
+[2026-12-28T16:27:55.842Z] Processing /tmp/paquetes/gunicorn-23.0.0-py3-none-any.whl (from -r requirements.txt (line 3))
+[2026-12-28T16:27:55.842Z] Processing /tmp/paquetes/blinker-1.9.0-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+[2026-12-28T16:27:55.843Z] Processing /tmp/paquetes/click-8.5.1-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+[2026-12-28T16:27:55.843Z] Processing /tmp/paquetes/itsdangerous-2.2.0-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+[2026-12-28T16:27:55.843Z] Processing /tmp/paquetes/jinja2-3.1.6-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+[2026-12-28T16:27:55.843Z] Processing /tmp/paquetes/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+[2026-12-28T16:27:55.843Z] Processing /tmp/paquetes/werkzeug-3.1.9-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+[2026-12-28T16:27:55.843Z] Processing /tmp/paquetes/packaging-26.4-py3-none-any.whl (from gunicorn==23.0.0->-r requirements.txt (line 3))
+[2026-12-28T16:27:55.843Z] Installing collected packages: redis, packaging, markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, gunicorn, Flask
+[2026-12-28T16:28:10.643Z] Successfully installed Flask-3.1.2 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 redis-6.4.0 werkzeug-3.1.9
+[2026-12-28T16:28:10.644Z] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[2026-12-28T16:28:18.722Z]  ---> Removed intermediate container deafc2d7667f
+[2026-12-28T16:28:18.722Z]  ---> 30c26e9ff3f6
+[2026-12-28T16:28:18.722Z] Step 6/11 : COPY app.py ./
+[2026-12-28T16:28:18.722Z]  ---> 57f0a026df12
+[2026-12-28T16:28:18.722Z] Step 7/11 : COPY templates/ ./templates/
+[2026-12-28T16:28:18.722Z]  ---> e2f9af8db702
+[2026-12-28T16:28:18.722Z] Step 8/11 : COPY ci/*.py ./ci/
+[2026-12-28T16:28:18.722Z]  ---> 65370134e9f0
+[2026-12-28T16:28:18.722Z] Step 9/11 : USER estudiante
+[2026-12-28T16:28:18.722Z]  ---> Running in 4ed404e786ef
+[2026-12-28T16:28:18.722Z]  ---> Removed intermediate container 4ed404e786ef
+[2026-12-28T16:28:18.722Z]  ---> 95ba0f3b79da
+[2026-12-28T16:28:18.722Z] Step 10/11 : EXPOSE 5000
+[2026-12-28T16:28:18.722Z]  ---> Running in 83baa19510da
+[2026-12-28T16:28:18.722Z]  ---> Removed intermediate container 83baa19510da
+[2026-12-28T16:28:18.722Z]  ---> 848aa0c4737c
+[2026-12-28T16:28:18.975Z] Step 11/11 : CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "app:app"]
+[2026-12-28T16:28:18.975Z]  ---> Running in 2fa97b0e743c
+[2026-12-28T16:28:19.226Z]  ---> Removed intermediate container 2fa97b0e743c
+[2026-12-28T16:28:19.226Z]  ---> a25c32c59688
+[2026-12-28T16:28:19.226Z] Successfully built a25c32c59688
+[2026-12-28T16:28:19.226Z] Successfully tagged gestor-pruebas:gestor-ci-1798475241-1000
+[2026-12-28T16:28:19.489Z]  Volume gestor-ci-1798475241-1000_datos_ci Creating 
+[2026-12-28T16:28:19.490Z]  Network gestor-ci-1798475241-1000_pruebas Creating 
+[2026-12-28T16:28:19.490Z]  Volume gestor-ci-1798475241-1000_datos_ci Created 
+[2026-12-28T16:28:20.043Z]  Network gestor-ci-1798475241-1000_pruebas Created 
+[2026-12-28T16:28:20.043Z]  Container gestor-ci-1798475241-1000-datos-1 Creating 
+[2026-12-28T16:28:20.294Z]  Container gestor-ci-1798475241-1000-datos-1 Created 
+[2026-12-28T16:28:20.294Z]  Container gestor-ci-1798475241-1000-web-1 Creating 
+[2026-12-28T16:28:20.545Z]  Container gestor-ci-1798475241-1000-web-1 Created 
+[2026-12-28T16:28:20.545Z]  Container gestor-ci-1798475241-1000-datos-1 Starting 
+[2026-12-28T16:28:21.892Z]  Container gestor-ci-1798475241-1000-datos-1 Started 
+[2026-12-28T16:28:21.892Z]  Container gestor-ci-1798475241-1000-datos-1 Waiting 
+[2026-12-28T16:28:28.390Z]  Container gestor-ci-1798475241-1000-datos-1 Healthy 
+[2026-12-28T16:28:28.393Z]  Container gestor-ci-1798475241-1000-web-1 Starting 
+[2026-12-28T16:28:30.263Z]  Container gestor-ci-1798475241-1000-web-1 Started 
+[2026-12-28T16:28:30.263Z]  Container gestor-ci-1798475241-1000-web-1 Waiting 
+[2026-12-28T16:28:30.263Z]  Container gestor-ci-1798475241-1000-datos-1 Waiting 
+[2026-12-28T16:28:30.514Z]  Container gestor-ci-1798475241-1000-datos-1 Healthy 
+[2026-12-28T16:28:40.456Z]  Container gestor-ci-1798475241-1000-web-1 Healthy 
+[2026-12-28T16:28:40.457Z] NAME                                IMAGE                                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+[2026-12-28T16:28:40.457Z] gestor-ci-1798475241-1000-datos-1   redis:7.4-alpine                           "docker-entrypoint.s…"   datos     21 seconds ago   Up 18 seconds (healthy)   6379/tcp
+[2026-12-28T16:28:40.457Z] gestor-ci-1798475241-1000-web-1     gestor-pruebas:gestor-ci-1798475241-1000   "gunicorn --bind 0.0…"   web       20 seconds ago   Up 10 seconds (healthy)   5000/tcp
+[2026-12-28T16:28:40.457Z] Python 3.12.16
+[2026-12-28T16:28:40.710Z] Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=97c9b7ac751c8f00
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (HTTP y Redis)
+[Pipeline] sh
+[2026-12-28T16:28:41.082Z] + sh ci/integrar.sh pruebas
+[2026-12-28T16:28:46.534Z] test_01_interfaz_disponible (__main__.Integracion.test_01_interfaz_disponible) ... ok
+[2026-12-28T16:28:46.785Z] test_02_salud_y_conteo_reales (__main__.Integracion.test_02_salud_y_conteo_reales) ... ok
+[2026-12-28T16:28:47.038Z] test_03_rechazar_titulo_vacio (__main__.Integracion.test_03_rechazar_titulo_vacio) ... ok
+[2026-12-28T16:28:47.303Z] test_04_rechazar_mas_de_120_caracteres (__main__.Integracion.test_04_rechazar_mas_de_120_caracteres) ... ok
+[2026-12-28T16:28:47.858Z] test_05_eliminar_espacios_en_extremos (__main__.Integracion.test_05_eliminar_espacios_en_extremos) ... ok
+[2026-12-28T16:28:49.263Z] test_06_aceptar_limite_de_120_caracteres (__main__.Integracion.test_06_aceptar_limite_de_120_caracteres) ... ok
+[2026-12-28T16:28:49.515Z] test_07_crear_por_http_y_leer_en_redis (__main__.Integracion.test_07_crear_por_http_y_leer_en_redis) ... ok
+[2026-12-28T16:28:50.863Z] test_08_consultar_tarea_en_interfaz (__main__.Integracion.test_08_consultar_tarea_en_interfaz) ... ok
+[2026-12-28T16:28:51.778Z] test_09_escapar_html (__main__.Integracion.test_09_escapar_html) ... ok
+[2026-12-28T16:28:52.694Z] test_10_eliminar_tarea_por_http (__main__.Integracion.test_10_eliminar_tarea_por_http) ... ok
+[2026-12-28T16:28:52.945Z] test_11_eliminar_identificador_inexistente (__main__.Integracion.test_11_eliminar_identificador_inexistente) ... ok
+[2026-12-28T16:28:53.196Z] test_12_rechazar_solicitud_mayor_a_4096_bytes (__main__.Integracion.test_12_rechazar_solicitud_mayor_a_4096_bytes) ... ok
+[2026-12-28T16:28:53.196Z] 
+[2026-12-28T16:28:53.196Z] ----------------------------------------------------------------------
+[2026-12-28T16:28:53.196Z] Ran 12 tests in 7.133s
+[2026-12-28T16:28:53.196Z] 
+[2026-12-28T16:28:53.196Z] OK
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Paso local de CodeShip)
+[Pipeline] sh
+[2026-12-28T16:28:54.264Z] + sh ci/integrar.sh compatibilidad
+[2026-12-28T16:28:54.264Z] Comprobación local del paso de CodeShip Pro en Docker Compose
+[2026-12-28T16:28:54.515Z]  Container gestor-ci-1798475241-1000-web-run-e8203b56134e Creating 
+[2026-12-28T16:28:54.515Z]  Container gestor-ci-1798475241-1000-web-run-e8203b56134e Created 
+[2026-12-28T16:29:04.432Z] [2026-12-28 16:29:01 +0000] [8] [INFO] Starting gunicorn 23.0.0
+[2026-12-28T16:29:04.433Z] [2026-12-28 16:29:01 +0000] [8] [INFO] Listening at: http://127.0.0.1:5000 (8)
+[2026-12-28T16:29:04.433Z] [2026-12-28 16:29:01 +0000] [8] [INFO] Using worker: sync
+[2026-12-28T16:29:04.433Z] [2026-12-28 16:29:01 +0000] [16] [INFO] Booting worker with pid: 16
+[2026-12-28T16:29:04.433Z] [2026-12-28 16:29:01 +0000] [17] [INFO] Booting worker with pid: 17
+[2026-12-28T16:29:12.485Z] test_01_interfaz_disponible (__main__.Integracion.test_01_interfaz_disponible) ... ok
+[2026-12-28T16:29:12.739Z] test_02_salud_y_conteo_reales (__main__.Integracion.test_02_salud_y_conteo_reales) ... ok
+[2026-12-28T16:29:12.990Z] test_03_rechazar_titulo_vacio (__main__.Integracion.test_03_rechazar_titulo_vacio) ... ok
+[2026-12-28T16:29:13.241Z] test_04_rechazar_mas_de_120_caracteres (__main__.Integracion.test_04_rechazar_mas_de_120_caracteres) ... ok
+[2026-12-28T16:29:13.492Z] test_05_eliminar_espacios_en_extremos (__main__.Integracion.test_05_eliminar_espacios_en_extremos) ... ok
+[2026-12-28T16:29:13.744Z] test_06_aceptar_limite_de_120_caracteres (__main__.Integracion.test_06_aceptar_limite_de_120_caracteres) ... ok
+[2026-12-28T16:29:13.995Z] test_07_crear_por_http_y_leer_en_redis (__main__.Integracion.test_07_crear_por_http_y_leer_en_redis) ... ok
+[2026-12-28T16:29:14.550Z] test_08_consultar_tarea_en_interfaz (__main__.Integracion.test_08_consultar_tarea_en_interfaz) ... ok
+[2026-12-28T16:29:15.102Z] test_09_escapar_html (__main__.Integracion.test_09_escapar_html) ... ok
+[2026-12-28T16:29:16.463Z] test_10_eliminar_tarea_por_http (__main__.Integracion.test_10_eliminar_tarea_por_http) ... ok
+[2026-12-28T16:29:16.464Z] test_11_eliminar_identificador_inexistente (__main__.Integracion.test_11_eliminar_identificador_inexistente) ... ok
+[2026-12-28T16:29:16.717Z] test_12_rechazar_solicitud_mayor_a_4096_bytes (__main__.Integracion.test_12_rechazar_solicitud_mayor_a_4096_bytes) ... ok
+[2026-12-28T16:29:16.717Z] 
+[2026-12-28T16:29:16.717Z] ----------------------------------------------------------------------
+[2026-12-28T16:29:16.717Z] Ran 12 tests in 4.638s
+[2026-12-28T16:29:16.718Z] 
+[2026-12-28T16:29:16.718Z] OK
+[2026-12-28T16:29:17.269Z] [2026-12-28 16:29:15 +0000] [8] [INFO] Handling signal: term
+[2026-12-28T16:29:17.269Z] [2026-12-28 16:29:15 +0000] [17] [INFO] Worker exiting (pid: 17)
+[2026-12-28T16:29:17.269Z] [2026-12-28 16:29:15 +0000] [16] [INFO] Worker exiting (pid: 16)
+[2026-12-28T16:29:17.820Z] [2026-12-28 16:29:16 +0000] [8] [INFO] Shutting down: Master
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Caída y persistencia)
+[Pipeline] sh
+[2026-12-28T16:29:19.561Z] + sh ci/integrar.sh recuperacion
+[2026-12-28T16:29:24.780Z] Registro de persistencia guardado
+[2026-12-28T16:29:24.780Z]  Container gestor-ci-1798475241-1000-datos-1 Stopping 
+[2026-12-28T16:29:25.693Z]  Container gestor-ci-1798475241-1000-datos-1 Stopped 
+[2026-12-28T16:29:40.495Z] {
+[2026-12-28T16:29:40.495Z]   "fecha_utc": "2026-12-28T16:29:29.324832+00:00",
+[2026-12-28T16:29:40.495Z]   "ruta": "/salud",
+[2026-12-28T16:29:40.495Z]   "http": 503,
+[2026-12-28T16:29:40.495Z]   "respuesta": {
+[2026-12-28T16:29:40.495Z]     "conexion_datos": "error",
+[2026-12-28T16:29:40.495Z]     "estado": "degradado"
+[2026-12-28T16:29:40.495Z]   },
+[2026-12-28T16:29:40.495Z]   "resultado": "APROBADA",
+[2026-12-28T16:29:40.495Z]   "detalle": ""
+[2026-12-28T16:29:40.495Z] }
+[2026-12-28T16:29:40.495Z]  Container gestor-ci-1798475241-1000-datos-1 Recreate 
+[2026-12-28T16:29:40.495Z]  Container gestor-ci-1798475241-1000-datos-1 Recreated 
+[2026-12-28T16:29:40.495Z]  Container gestor-ci-1798475241-1000-datos-1 Starting 
+[2026-12-28T16:29:40.747Z]  Container gestor-ci-1798475241-1000-datos-1 Started 
+[2026-12-28T16:29:40.747Z]  Container gestor-ci-1798475241-1000-datos-1 Waiting 
+[2026-12-28T16:29:47.247Z]  Container gestor-ci-1798475241-1000-datos-1 Healthy 
+[2026-12-28T16:29:52.461Z] {"fecha_utc": "2026-12-28T16:29:50.389738+00:00", "prueba": "Persistencia de Redis", "resultado": "APROBADA", "detalle": ""}
+[2026-12-28T16:29:53.808Z] {"conexion_datos":"ok","estado":"ok","tareas":0}
+[2026-12-28T16:29:53.808Z] 
+[2026-12-28T16:29:53.808Z]  gestor-ci-1798475241-1000-web-1 Copying gestor-ci-1798475241-1000-web-1:/tmp/reportes/. to reportes/
+[2026-12-28T16:29:53.808Z]  gestor-ci-1798475241-1000-web-1 Copied gestor-ci-1798475241-1000-web-1:/tmp/reportes/. to reportes/
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-12-28T16:29:54.313Z] + sh ci/integrar.sh cerrar
+[2026-12-28T16:29:54.564Z]  Container gestor-ci-1798475241-1000-web-1 Stopping 
+[2026-12-28T16:29:55.913Z]  Container gestor-ci-1798475241-1000-web-1 Stopped 
+[2026-12-28T16:29:55.914Z]  Container gestor-ci-1798475241-1000-web-1 Removing 
+[2026-12-28T16:29:55.914Z]  Container gestor-ci-1798475241-1000-web-1 Removed 
+[2026-12-28T16:29:55.914Z]  Container gestor-ci-1798475241-1000-datos-1 Stopping 
+[2026-12-28T16:29:56.828Z]  Container gestor-ci-1798475241-1000-datos-1 Stopped 
+[2026-12-28T16:29:56.828Z]  Container gestor-ci-1798475241-1000-datos-1 Removing 
+[2026-12-28T16:29:56.828Z]  Container gestor-ci-1798475241-1000-datos-1 Removed 
+[2026-12-28T16:29:56.828Z]  Volume gestor-ci-1798475241-1000_datos_ci Removing 
+[2026-12-28T16:29:56.828Z]  Network gestor-ci-1798475241-1000_pruebas Removing 
+[2026-12-28T16:29:56.828Z]  Volume gestor-ci-1798475241-1000_datos_ci Removed 
+[2026-12-28T16:29:57.379Z]  Network gestor-ci-1798475241-1000_pruebas Removed 
+[Pipeline] archiveArtifacts
+[2026-12-28T16:29:57.992Z] Archiving artifacts
+[Pipeline] junit
+[2026-12-28T16:29:58.058Z] Recording test results
+[2026-12-28T16:29:58.191Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

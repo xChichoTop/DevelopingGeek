@@ -1,0 +1,195 @@
+Ejecución local con Docker del archivo .travis.yml, sin agente alojado de Travis CI
+056c6710b8ab500dd1c6f6684b404e38915dbd39
+before_script docker version
+Client:
+ Version:           28.5.2
+ API version:       1.51
+ Go version:        go1.25.3
+ Git commit:        ecc6942
+ Built:             Wed Nov  5 14:42:42 2025
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          28.5.2
+  API version:      1.51 (minimum version 1.24)
+  Go version:       go1.24.9
+  Git commit:       89c5e8f
+  Built:            Wed Nov  5 14:45:42 2025
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v1.7.28
+  GitCommit:        b98a3aace656320842a23f4a392a33f46af97866
+ runc:
+  Version:          1.3.3
+  GitCommit:        v1.3.3-0-gd842d77
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+before_script docker compose version
+Docker Compose version v5.8.0
+script sh ci/integrar.sh
+Docker Engine 28.5.2
+Docker Compose version v5.8.0
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  1.208MB
+
+Step 1/11 : FROM python:3.12-slim
+ ---> 723f5e668f12
+Step 2/11 : WORKDIR /app
+ ---> Running in f18facf216fa
+ ---> Removed intermediate container f18facf216fa
+ ---> 43554e061bc4
+Step 3/11 : COPY requirements.txt .
+ ---> c059c50ee370
+Step 4/11 : COPY ci/paquetes/ /tmp/paquetes/
+ ---> 060b14fa97d8
+Step 5/11 : RUN if ls /tmp/paquetes/*.whl >/dev/null 2>&1; then         pip install --no-index --find-links=/tmp/paquetes -r requirements.txt;     else pip install --no-cache-dir -r requirements.txt; fi     && useradd --create-home estudiante
+ ---> Running in 2fb693116527
+Looking in links: /tmp/paquetes
+Processing /tmp/paquetes/flask-3.1.2-py3-none-any.whl (from -r requirements.txt (line 1))
+Processing /tmp/paquetes/redis-6.4.0-py3-none-any.whl (from -r requirements.txt (line 2))
+Processing /tmp/paquetes/gunicorn-23.0.0-py3-none-any.whl (from -r requirements.txt (line 3))
+Processing /tmp/paquetes/blinker-1.9.0-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+Processing /tmp/paquetes/click-8.5.1-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+Processing /tmp/paquetes/itsdangerous-2.2.0-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+Processing /tmp/paquetes/jinja2-3.1.6-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+Processing /tmp/paquetes/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+Processing /tmp/paquetes/werkzeug-3.1.9-py3-none-any.whl (from Flask==3.1.2->-r requirements.txt (line 1))
+Processing /tmp/paquetes/packaging-26.4-py3-none-any.whl (from gunicorn==23.0.0->-r requirements.txt (line 3))
+Installing collected packages: redis, packaging, markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, gunicorn, Flask
+Successfully installed Flask-3.1.2 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 redis-6.4.0 werkzeug-3.1.9
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ ---> Removed intermediate container 2fb693116527
+ ---> e82ea3b0dcfd
+Step 6/11 : COPY app.py ./
+ ---> c0b209f27694
+Step 7/11 : COPY templates/ ./templates/
+ ---> cc8df59997e0
+Step 8/11 : COPY ci/*.py ./ci/
+ ---> 3a28b926e9fc
+Step 9/11 : USER estudiante
+ ---> Running in 67de220b8065
+ ---> Removed intermediate container 67de220b8065
+ ---> ae293c56e50f
+Step 10/11 : EXPOSE 5000
+ ---> Running in dc12eb8f9041
+ ---> Removed intermediate container dc12eb8f9041
+ ---> 784f7ccadd90
+Step 11/11 : CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "app:app"]
+ ---> Running in 3c086741c4fd
+ ---> Removed intermediate container 3c086741c4fd
+ ---> 40a4c41a6584
+Successfully built 40a4c41a6584
+Successfully tagged gestor-pruebas:gestor-ci-1798475421-1924
+ Network gestor-ci-1798475421-1924_pruebas Creating 
+ Volume gestor-ci-1798475421-1924_datos_ci Creating 
+ Volume gestor-ci-1798475421-1924_datos_ci Created 
+ Network gestor-ci-1798475421-1924_pruebas Created 
+ Container gestor-ci-1798475421-1924-datos-1 Creating 
+ Container gestor-ci-1798475421-1924-datos-1 Created 
+ Container gestor-ci-1798475421-1924-web-1 Creating 
+ Container gestor-ci-1798475421-1924-web-1 Created 
+ Container gestor-ci-1798475421-1924-datos-1 Starting 
+ Container gestor-ci-1798475421-1924-datos-1 Started 
+ Container gestor-ci-1798475421-1924-datos-1 Waiting 
+ Container gestor-ci-1798475421-1924-datos-1 Healthy 
+ Container gestor-ci-1798475421-1924-web-1 Starting 
+ Container gestor-ci-1798475421-1924-web-1 Started 
+ Container gestor-ci-1798475421-1924-web-1 Waiting 
+ Container gestor-ci-1798475421-1924-datos-1 Waiting 
+ Container gestor-ci-1798475421-1924-datos-1 Healthy 
+ Container gestor-ci-1798475421-1924-web-1 Healthy 
+NAME                                IMAGE                                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+gestor-ci-1798475421-1924-datos-1   redis:7.4-alpine                           "docker-entrypoint.s…"   datos     19 seconds ago   Up 17 seconds (healthy)   6379/tcp
+gestor-ci-1798475421-1924-web-1     gestor-pruebas:gestor-ci-1798475421-1924   "gunicorn --bind 0.0…"   web       19 seconds ago   Up 9 seconds (healthy)    5000/tcp
+Python 3.12.16
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=97c9b7ac751c8f00
+test_01_interfaz_disponible (__main__.Integracion.test_01_interfaz_disponible) ... ok
+test_02_salud_y_conteo_reales (__main__.Integracion.test_02_salud_y_conteo_reales) ... ok
+test_03_rechazar_titulo_vacio (__main__.Integracion.test_03_rechazar_titulo_vacio) ... ok
+test_04_rechazar_mas_de_120_caracteres (__main__.Integracion.test_04_rechazar_mas_de_120_caracteres) ... ok
+test_05_eliminar_espacios_en_extremos (__main__.Integracion.test_05_eliminar_espacios_en_extremos) ... ok
+test_06_aceptar_limite_de_120_caracteres (__main__.Integracion.test_06_aceptar_limite_de_120_caracteres) ... ok
+test_07_crear_por_http_y_leer_en_redis (__main__.Integracion.test_07_crear_por_http_y_leer_en_redis) ... ok
+test_08_consultar_tarea_en_interfaz (__main__.Integracion.test_08_consultar_tarea_en_interfaz) ... ok
+test_09_escapar_html (__main__.Integracion.test_09_escapar_html) ... ok
+test_10_eliminar_tarea_por_http (__main__.Integracion.test_10_eliminar_tarea_por_http) ... ok
+test_11_eliminar_identificador_inexistente (__main__.Integracion.test_11_eliminar_identificador_inexistente) ... ok
+test_12_rechazar_solicitud_mayor_a_4096_bytes (__main__.Integracion.test_12_rechazar_solicitud_mayor_a_4096_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.896s
+
+OK
+Comprobación local del paso de CodeShip Pro en Docker Compose
+ Container gestor-ci-1798475421-1924-web-run-86b290907e50 Creating 
+ Container gestor-ci-1798475421-1924-web-run-86b290907e50 Created 
+[2026-12-28 16:32:08 +0000] [8] [INFO] Starting gunicorn 23.0.0
+[2026-12-28 16:32:08 +0000] [8] [INFO] Listening at: http://127.0.0.1:5000 (8)
+[2026-12-28 16:32:08 +0000] [8] [INFO] Using worker: sync
+[2026-12-28 16:32:08 +0000] [15] [INFO] Booting worker with pid: 15
+[2026-12-28 16:32:08 +0000] [16] [INFO] Booting worker with pid: 16
+test_01_interfaz_disponible (__main__.Integracion.test_01_interfaz_disponible) ... ok
+test_02_salud_y_conteo_reales (__main__.Integracion.test_02_salud_y_conteo_reales) ... ok
+test_03_rechazar_titulo_vacio (__main__.Integracion.test_03_rechazar_titulo_vacio) ... ok
+test_04_rechazar_mas_de_120_caracteres (__main__.Integracion.test_04_rechazar_mas_de_120_caracteres) ... ok
+test_05_eliminar_espacios_en_extremos (__main__.Integracion.test_05_eliminar_espacios_en_extremos) ... ok
+test_06_aceptar_limite_de_120_caracteres (__main__.Integracion.test_06_aceptar_limite_de_120_caracteres) ... ok
+test_07_crear_por_http_y_leer_en_redis (__main__.Integracion.test_07_crear_por_http_y_leer_en_redis) ... ok
+test_08_consultar_tarea_en_interfaz (__main__.Integracion.test_08_consultar_tarea_en_interfaz) ... ok
+test_09_escapar_html (__main__.Integracion.test_09_escapar_html) ... ok
+test_10_eliminar_tarea_por_http (__main__.Integracion.test_10_eliminar_tarea_por_http) ... ok
+test_11_eliminar_identificador_inexistente (__main__.Integracion.test_11_eliminar_identificador_inexistente) ... ok
+test_12_rechazar_solicitud_mayor_a_4096_bytes (__main__.Integracion.test_12_rechazar_solicitud_mayor_a_4096_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.994s
+
+OK
+[2026-12-28 16:32:21 +0000] [8] [INFO] Handling signal: term
+[2026-12-28 16:32:21 +0000] [15] [INFO] Worker exiting (pid: 15)
+[2026-12-28 16:32:21 +0000] [16] [INFO] Worker exiting (pid: 16)
+[2026-12-28 16:32:22 +0000] [8] [INFO] Shutting down: Master
+Registro de persistencia guardado
+ Container gestor-ci-1798475421-1924-datos-1 Stopping 
+ Container gestor-ci-1798475421-1924-datos-1 Stopped 
+{
+  "fecha_utc": "2026-12-28T16:32:35.925114+00:00",
+  "ruta": "/salud",
+  "http": 503,
+  "respuesta": {
+    "conexion_datos": "error",
+    "estado": "degradado"
+  },
+  "resultado": "APROBADA",
+  "detalle": ""
+}
+ Container gestor-ci-1798475421-1924-datos-1 Recreate 
+ Container gestor-ci-1798475421-1924-datos-1 Recreated 
+ Container gestor-ci-1798475421-1924-datos-1 Starting 
+ Container gestor-ci-1798475421-1924-datos-1 Started 
+ Container gestor-ci-1798475421-1924-datos-1 Waiting 
+ Container gestor-ci-1798475421-1924-datos-1 Healthy 
+{"fecha_utc": "2026-12-28T16:32:57.168248+00:00", "prueba": "Persistencia de Redis", "resultado": "APROBADA", "detalle": ""}
+{"conexion_datos":"ok","estado":"ok","tareas":0}
+
+ gestor-ci-1798475421-1924-web-1 Copying gestor-ci-1798475421-1924-web-1:/tmp/reportes/. to reportes/
+ gestor-ci-1798475421-1924-web-1 Copied gestor-ci-1798475421-1924-web-1:/tmp/reportes/. to reportes/
+ Container gestor-ci-1798475421-1924-web-1 Stopping 
+ Container gestor-ci-1798475421-1924-web-1 Stopped 
+ Container gestor-ci-1798475421-1924-web-1 Removing 
+ Container gestor-ci-1798475421-1924-web-1 Removed 
+ Container gestor-ci-1798475421-1924-datos-1 Stopping 
+ Container gestor-ci-1798475421-1924-datos-1 Stopped 
+ Container gestor-ci-1798475421-1924-datos-1 Removing 
+ Container gestor-ci-1798475421-1924-datos-1 Removed 
+ Volume gestor-ci-1798475421-1924_datos_ci Removing 
+ Network gestor-ci-1798475421-1924_pruebas Removing 
+ Volume gestor-ci-1798475421-1924_datos_ci Removed 
+ Network gestor-ci-1798475421-1924_pruebas Removed 
