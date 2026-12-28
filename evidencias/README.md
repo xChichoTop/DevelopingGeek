@@ -1,24 +1,32 @@
-# Resultados de integración del 28 de diciembre de 2026
+# Resultados del 28 de diciembre de 2026
 
-Las dos ejecuciones usaron la [revisión 056c671](https://github.com/xChichoTop/DevelopingGeek/commit/056c6710b8ab500dd1c6f6684b404e38915dbd39). La actualización de evidencias no cambia el código probado.
+La ejecución 1 de Jenkins verificó la [revisión 056c671](https://github.com/xChichoTop/DevelopingGeek/commit/056c6710b8ab500dd1c6f6684b404e38915dbd39). El trabajo terminó en `SUCCESS`. JUnit registró **14 pruebas aprobadas, 0 fallidas y 0 omitidas**.
 
-| Ejecución | Evidencia | Resultado |
+## Qué ocurrió durante la prueba
+
+| Momento | Resultado | Registro |
 |---|---|---|
-| Jenkins 2.580.2, trabajo Gestor-de-tareas, ejecución 1 | [Resumen](jenkins/jenkins.json), [consola](jenkins/consola.txt) y [JUnit publicado](jenkins/junit-jenkins.json) | SUCCESS. 14 pruebas aprobadas, 0 fallidas y 0 omitidas. |
-| Comandos de Travis CI en el laboratorio Docker | [Pasos y códigos de salida](travis-local/travis-local.json) y [consola](travis-local/prueba-travis.txt) | Los tres comandos de before_script y script terminaron con código 0. No se ejecutaron en la nube de Travis CI. |
-| Paso de CodeShip Pro mediante Compose | Etapa «Paso local de CodeShip» en la consola de Jenkins | Un contenedor web temporal ejecutó de nuevo las 12 pruebas HTTP y Redis. Son las mismas pruebas y se cuentan una sola vez. |
+| Inicio | Los servicios web y datos alcanzaron el estado saludable. | [Estado de los contenedores](jenkins/reportes/servicios.txt) |
+| Funcionamiento normal | Pasaron los 12 casos de interfaz, validación y almacenamiento. | [Resultados por caso](jenkins/reportes/resultados.json) |
+| Interrupción de Redis | La ruta /salud devolvió HTTP 503 con el estado degradado. | [Respuesta de la aplicación](jenkins/reportes/caida.json) |
+| Recuperación | Redis conservó el registro tras recrear el contenedor y Flask volvió a mostrar el texto. | [Resultado de persistencia](jenkins/reportes/persistencia.json) |
 
-## Alcance de los resultados
+La prueba escribe una tarea de control y la retira después de comparar el valor almacenado con el que muestra la página. Esto explica por qué el contador vuelve a cero al final de la ejecución.
 
-El agente de Jenkins obtuvo la rama desde GitHub. El laboratorio empleó Docker Engine 28.5.2 con TLS y Compose 5.8.0 en un entorno Linux aislado. Las imágenes base y los paquetes de Python se descargaron previamente para construir sin conexión. La aplicación corrió con Gunicorn 23.0.0, Python 3.12.16 y Redis 7.4.12. Las fechas de los informes se expresan en UTC. Los registros de consola omiten los códigos de color y sustituyen la ruta privada del equipo por [directorio de prueba].
+## Cómo interpreto los resultados
 
-La interfaz del laboratorio de Jenkins es local. Los resultados se conservan aquí para su consulta sin acceso al servidor.
+El [resumen de Jenkins](jenkins/jenkins.json) registra 171,637 segundos para todo el trabajo. El [informe JUnit](jenkins/junit-jenkins.json) suma 7,118 segundos de los casos que informan su duración. La diferencia incluye el tiempo de descarga del código, construcción de la imagen, arranque, recreación y cierre de los servicios.
 
-- [Servicios en estado saludable](jenkins/reportes/servicios.txt)
-- [12 pruebas de aplicación y datos](jenkins/reportes/resultados.json)
-- [Respuesta HTTP 503 al detener Redis](jenkins/reportes/caida.json)
-- [Recuperación del registro tras recrear el contenedor](jenkins/reportes/persistencia.json)
+En la [consola de Jenkins](jenkins/consola.txt) aparecen dos bloques de doce pruebas. El segundo corresponde al comando de CodeShip Pro ejecutado mediante Compose. Para medir la cobertura cuento una vez esos doce casos y agrego las pruebas de indisponibilidad y persistencia.
 
-La comprobación de persistencia escribe un registro identificable, recrea el servicio con el volumen existente, coteja el valor en Redis y en la página y retira ese registro. El contador final en cero corresponde a la limpieza prevista.
+## Ejecuciones locales y externas
 
-CloudBees [finalizó el soporte de CodeShip](https://docs.cloudbees.com/docs/cloudbees-common/latest/cloudbees-codeship-eol) en enero de 2026. La verificación local documenta el comando conservado en el repositorio. La [ejecución de GitHub Actions](https://github.com/xChichoTop/DevelopingGeek/actions/runs/52336230536) se detuvo antes de iniciar las pruebas y no forma parte del conteo.
+- Los [comandos de Travis CI](travis-local/travis-local.json) terminaron con código 0 en el mismo entorno Docker. La [consola local](travis-local/prueba-travis.txt) recoge esa ejecución. No hay un resultado remoto de Travis CI.
+- El paso de CodeShip Pro se ejecutó en un contenedor temporal. CloudBees [finalizó el soporte en enero de 2026](https://docs.cloudbees.com/docs/cloudbees-common/latest/cloudbees-codeship-eol).
+- [GitHub Actions](https://github.com/xChichoTop/DevelopingGeek/actions/runs/52336230536) no llegó a iniciar las pruebas.
+
+## Entorno
+
+Jenkins 2.580.2 obtuvo el código desde GitHub. El agente Linux se conectó a Docker Engine 28.5.2 mediante TLS y usó Compose 5.8.0. Las imágenes y los paquetes de Python estaban descargados antes de la construcción. La aplicación utilizó Python 3.12.16, Gunicorn 23.0.0 y Redis 7.4.12.
+
+Los informes usan UTC. En la consola se omitieron los códigos de color y la ruta privada del equipo se sustituyó por [directorio de prueba].

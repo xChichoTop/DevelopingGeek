@@ -1,12 +1,33 @@
 # Gestor de tareas con Flask y Redis
 
-Proyecto de Énfasis Profesional I, Integración Continua. Entrega 3, semanas 7 y 8.
+Énfasis Profesional I (Integración Continua)
 
-Esta rama contiene la versión final en la raíz. Las entregas anteriores se conservan en [semana 3](https://github.com/xChichoTop/DevelopingGeek/tree/entrega-1-semana-3) y [semana 5](https://github.com/xChichoTop/DevelopingGeek/tree/entrega-2-semana-5).
+Entrega 3, semanas 7 y 8
 
-## Ejecución
+El gestor permite registrar, consultar y eliminar tareas. Para evaluar su funcionamiento me interesa una pregunta concreta. ¿Qué pasa con una tarea guardada si Redis deja de responder y se reemplaza el contenedor?
 
-Se requiere Docker con el complemento Compose y contenedores Linux. La primera construcción descarga las imágenes y las dependencias. En Windows, con Docker Desktop iniciado, se puede abrir **INICIAR.bat**. Desde una terminal, en la carpeta que contiene este archivo, la secuencia es la siguiente.
+En la [ejecución 1 de Jenkins](evidencias/jenkins/jenkins.json) pasaron las 14 pruebas. La aplicación devolvió HTTP 503 durante la interrupción. Al recuperar el servicio con el mismo volumen, la tarea conservó su identificador y su contenido en Redis. El texto también apareció en la página de Flask.
+
+| Versión | Qué se comprobó |
+|---|---|
+| [Semana 3](https://github.com/xChichoTop/DevelopingGeek/tree/entrega-1-semana-3) | Operaciones básicas del gestor con Flask y Redis. |
+| [Semana 5](https://github.com/xChichoTop/DevelopingGeek/tree/entrega-2-semana-5) | Descarga del código desde GitHub y publicación de 13 pruebas en Jenkins con procesos locales. |
+| [Semanas 7 y 8](evidencias/README.md) | Construcción de la imagen y ejecución de 14 pruebas con Docker, incluida la respuesta ante la caída de Redis. |
+
+## Funcionamiento
+
+El navegador accede a [Mis tareas](http://127.0.0.1:5000) en el puerto 5000. Flask valida el título, le asigna un identificador y lo guarda en Redis. El contenedor web localiza a Redis en `datos:6379` mediante la red de Compose. Redis registra las escrituras en el volumen `tareas` con AOF.
+
+La consulta a [/salud](http://127.0.0.1:5000/salud) distingue dos situaciones que podrían confundirse en la interfaz.
+
+| Situación | Respuesta |
+|---|---|
+| Redis responde y no hay tareas | HTTP 200, conexión correcta y contador en cero. |
+| Redis no responde | HTTP 503, estado degradado y error de conexión. |
+
+## Ejecución local
+
+El proyecto requiere Docker con Compose y contenedores Linux. En Windows, con Docker Desktop activo, `INICIAR.bat` construye los servicios y abre el navegador. La secuencia equivalente en la raíz del proyecto es la siguiente.
 
 ```sh
 docker compose up -d --build --wait --wait-timeout 180
@@ -14,26 +35,32 @@ docker compose ps
 docker compose exec -T datos redis-cli ping
 ```
 
-En [Mis tareas](http://127.0.0.1:5000) se puede crear y eliminar una tarea. El navegador habla con Flask en el puerto 5000. La aplicación se conecta a `datos:6379` en una red interna. Redis conserva las escrituras en el volumen `tareas` mediante AOF. No hace falta publicar el puerto de Redis.
+Ambos servicios deben figurar como `healthy`. Redis responde `PONG`.
 
-## Demostración de recuperación
+### Prueba de recuperación
 
-1. Agregar «Preparar sustentación» y consultar [la conexión y el contador](http://127.0.0.1:5000/salud).
-2. Ejecutar `docker compose stop datos`. Recargar la consulta. Debe indicar `degradado` con HTTP 503.
-3. Ejecutar `docker compose up -d --no-deps --force-recreate --wait datos`. Recargar la página principal. La tarea debe seguir allí.
-4. Eliminarla y revisar el contador. Finalizar con `docker compose down` o **DETENER.bat**. La opción `-v` borra el volumen y se reserva al proyecto de pruebas.
+1. Registrar «Preparar sustentación» y consultar el contador en `/salud`.
+2. Detener Redis con `docker compose stop datos` y actualizar `/salud`. La respuesta esperada es HTTP 503.
+3. Recrear el servicio con `docker compose up -d --no-deps --force-recreate --wait datos`.
+4. Verificar que la tarea permanece en la página y que `/salud` responde con HTTP 200. Eliminar la tarea y comprobar que el contador disminuye en una unidad.
 
-## Pruebas
+El cierre con `docker compose down` o `DETENER.bat` conserva el volumen. La opción `-v` elimina los datos y se reserva al proyecto temporal de pruebas.
 
-- **VERIFICAR.bat** ejecuta las 12 pruebas HTTP y Redis con la aplicación encendida. Conviene dejar la interfaz en reposo mientras se comprueba el contador.
-- En Linux o Git Bash, `sh ci/integrar.sh` crea un proyecto Compose temporal sin puertos publicados. Construye la imagen, espera a los dos servicios, ejecuta los 12 casos, repite los mismos casos mediante el paso de CodeShip y comprueba la caída y la recuperación de Redis. Los resultados de los 14 casos distintos quedan en `reportes/`. La limpieza solo elimina el proyecto temporal. En Windows se recomienda usar WSL para esta secuencia.
-- Como control adicional sin Docker, con Linux, Python 3.12 y Redis instalados, usar un entorno virtual, ejecutar `pip install -r requirements.txt` y después `python ci/validar_local.py`. Los procesos usan puertos temporales y un directorio de datos independiente.
+## Pruebas automáticas
 
-## Integración continua
+| Ejecución | Alcance |
+|---|---|
+| `VERIFICAR.bat` | Doce casos de aplicación y datos con el gestor activo. Durante la prueba del contador conviene evitar registros simultáneos desde la interfaz. |
+| `sh ci/integrar.sh` | Catorce casos con contenedores desde Linux o WSL con acceso a Docker. El script crea un proyecto independiente sin puertos publicados, guarda los resultados en `reportes/` y elimina el entorno temporal. |
+| `python ci/validar_local.py` | Control adicional con procesos locales en Linux. Requiere Python 3.12, Redis y las dependencias de `pip install -r requirements.txt` en un entorno virtual. |
 
-**Jenkins.** Un agente Linux requiere Git, Docker, Compose y los complementos indicados en `ci/jenkins/plugins.txt`. En Windows, **INICIAR_JENKINS.bat** construye el laboratorio de Jenkins y un motor Docker aislado. Este último necesita modo privilegiado. Usar únicamente en un equipo de prácticas de confianza. El acceso web se limita a [localhost:8080](http://localhost:8080). Completar el asistente y crear un proyecto de tipo Pipeline.
+El [detalle de las pruebas](evidencias/README.md) explica por qué los doce casos del paso de CodeShip aparecen dos veces en la consola y se contabilizan una sola vez.
 
-| Campo | Valor |
+## Configuración de Jenkins
+
+El agente Linux necesita Git y acceso a Docker con Compose. El controlador utiliza los [complementos del proyecto](ci/jenkins/plugins.txt). La opción de arranque para Windows, `INICIAR_JENKINS.bat`, crea un entorno de prácticas en [localhost:8080](http://localhost:8080) con un motor Docker aislado. Ese motor requiere modo privilegiado y está previsto solo para código de confianza.
+
+| Campo del trabajo Pipeline | Valor |
 |---|---|
 | Definition | Pipeline script from SCM |
 | SCM | Git |
@@ -41,24 +68,22 @@ En [Mis tareas](http://127.0.0.1:5000) se puede crear y eliminar una tarea. El n
 | Branch Specifier | `*/entrega-3-semanas-7-8` |
 | Script Path | `Jenkinsfile` |
 
-Guardar y ejecutar **Build Now**. Jenkins muestra las etapas, publica JUnit y archiva los registros. Después de la primera ejecución consulta cambios cada 15 minutos. **DETENER_JENKINS.bat** apaga el laboratorio sin eliminar el historial.
+La primera ejecución se inicia con **Build Now**. Jenkins publica los informes JUnit, archiva los registros y consulta la rama cada 15 minutos. En el entorno para Windows, `DETENER_JENKINS.bat` conserva el historial al cerrar los servicios.
 
-**Travis CI.** El archivo [.travis.yml](.travis.yml) selecciona la rama final y ejecuta el mismo script con Docker. El titular de la cuenta debe autorizar el repositorio, comprobar la disponibilidad de créditos y solicitar una compilación de la rama. [Guía de activación](https://docs.travis-ci.com/user/getting-started/).
+## Plataformas de integración
 
-**CodeShip Pro.** [CloudBees terminó el soporte en enero de 2026](https://docs.cloudbees.com/docs/cloudbees-common/latest/cloudbees-codeship-eol). Se conserva la definición de los servicios y del paso en [codeship-services.yml](codeship-services.yml) y [codeship-steps.yml](codeship-steps.yml). El script comprueba el servicio y el comando del paso y lo ejecuta en otro contenedor web conectado a Redis. Esta ejecución local no genera una compilación remota de CodeShip.
+**Travis CI.** La configuración de [.travis.yml](.travis.yml) selecciona la rama final. Los [tres comandos ejecutados en el entorno local](evidencias/travis-local/travis-local.json) terminaron con código 0. Queda pendiente una ejecución alojada en Travis CI.
 
-**GitHub Actions.** El flujo [integracion-final.yml](.github/workflows/integracion-final.yml) es una alternativa para los cambios de código de la rama final. Usa el mismo script y conserva los informes como artefactos si el repositorio dispone de ejecutores.
+**CodeShip Pro.** Los archivos [codeship-services.yml](codeship-services.yml) y [codeship-steps.yml](codeship-steps.yml) definen los servicios y el paso de prueba. Tras el [fin del soporte de CloudBees](https://docs.cloudbees.com/docs/cloudbees-common/latest/cloudbees-codeship-eol), la comprobación se hizo con Docker Compose en un contenedor web temporal conectado a Redis.
+
+**GitHub Actions.** El [flujo alternativo](.github/workflows/integracion-final.yml) utiliza el mismo script. La [ejecución registrada](https://github.com/xChichoTop/DevelopingGeek/actions/runs/52336230536) se detuvo antes de iniciar las pruebas. La evidencia de la integración completa con Docker corresponde a Jenkins.
 
 ## Diagnóstico
 
-| Síntoma | Comprobación y medida |
+| Síntoma | Comprobación |
 |---|---|
-| El puerto 5000 está ocupado | Revisar `docker ps`. Detener la instancia anterior o cambiar solo el puerto de la izquierda en `compose.yaml` y ajustar la URL. |
-| La web devuelve 503 | Revisar `docker compose ps`, `docker compose logs --tail 40 datos` y `docker compose exec -T datos redis-cli ping`. Restaurar el servicio. |
-| Jenkins no encuentra el archivo | Revisar la rama, la ruta en la raíz y el identificador del cambio descargado. |
-| Docker falla al construir la imagen | Verificar `docker version`, `docker compose version`, la conexión del agente y el acceso a las imágenes y dependencias. |
-| La tarea desapareció al reiniciar | Revisar el proyecto, el volumen y el uso de AOF. Volver a conectar el volumen original si sigue disponible. |
-
-## Resultados de la entrega final
-
-La [ejecución de Jenkins y las pruebas en Docker](evidencias/README.md) corresponden a la versión 056c671. Los resultados distinguen las pruebas ejecutadas en el laboratorio de la disponibilidad de cada plataforma externa.
+| El puerto 5000 está ocupado | Consultar `docker ps`. Si se cambia el puerto del equipo en `compose.yaml`, ajustar la dirección del navegador. |
+| La aplicación devuelve 503 | Consultar `docker compose ps` y `docker compose logs --tail 40 datos`. Con Redis activo, verificar la respuesta a PING. |
+| Jenkins no encuentra el archivo | Comprobar la rama, la ruta del Jenkinsfile y la revisión descargada. |
+| Docker no construye la imagen | Comprobar las versiones de Docker y Compose y el acceso del agente a las imágenes y dependencias. |
+| Falta una tarea tras el reinicio | Verificar el proyecto, el volumen montado en `/data` y el archivo AOF antes de escribir datos nuevos. |
