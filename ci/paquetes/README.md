@@ -1,0 +1,1 @@
+La compilación normal descarga las dependencias de requirements.txt. Para construir sin Internet en Linux x86-64, con la imagen base ya descargada, aquí se pueden guardar las ruedas obtenidas con Python 3.12 mediante `pip download --only-binary=:all: -r requirements.txt -d ci/paquetes`. Se requieren todas las dependencias.

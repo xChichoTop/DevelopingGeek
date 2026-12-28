@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+reportes/
+ci/jenkins/plugins-resueltos.txt
+ci/paquetes/*.whl

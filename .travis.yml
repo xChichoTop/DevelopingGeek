@@ -1,0 +1,17 @@
+version: ~> 1.0
+os: linux
+dist: jammy
+language: generic
+services:
+  - docker
+branches:
+  only:
+    - entrega-3-semanas-7-8
+install: skip
+before_script:
+  - docker version
+  - docker compose version
+script:
+  - sh ci/integrar.sh
+after_failure:
+  - tail -n 80 reportes/contenedores.log || true

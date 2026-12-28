@@ -1,0 +1,3 @@
+- name: Integración HTTP con Redis
+  service: web
+  command: python ci/codeship.py

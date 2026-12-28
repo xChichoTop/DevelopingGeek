@@ -1,0 +1,10 @@
+web:
+  build:
+    image: gestor-tareas-codeship
+    dockerfile: Dockerfile
+  environment:
+    REDIS_HOST: datos
+  depends_on:
+    - datos
+datos:
+  image: redis:7.4-alpine

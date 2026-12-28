@@ -1,0 +1,29 @@
+services:
+  web:
+    image: ${IMAGEN_CI:-gestor-pruebas:local}
+    environment:
+      REDIS_HOST: datos
+    depends_on:
+      datos:
+        condition: service_healthy
+    networks: [pruebas]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/salud', timeout=10)"]
+      interval: 6s
+      timeout: 15s
+      retries: 25
+  datos:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always"]
+    volumes: ["datos_ci:/data"]
+    networks: [pruebas]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 6s
+      timeout: 12s
+      retries: 25
+networks:
+  pruebas:
+    driver: bridge
+volumes:
+  datos_ci:

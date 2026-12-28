@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis tareas · Integración continua</title>
+  <style>
+  *{box-sizing:border-box}
+  body{font:17px/1.55 system-ui,sans-serif;color:#142e39;background:#eef3f3;margin:0}
+  main{margin:7vh auto;width:min(92%,800px);padding:clamp(20px,5vw,54px);background:#fff;border-radius:18px;box-shadow:0 8px 30px #18343d0a}
+  header,footer,li,form.add{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  header{color:#066d63;font-weight:650;letter-spacing:.07em;font-size:14px}
+  h1{font-size:clamp(34px,6vw,48px);margin:18px 0 14px;line-height:1.15;letter-spacing:-.04em}
+  label{display:block;color:#445965;margin-bottom:9px}
+  button,input{border-radius:8px;padding:13px 16px;font:inherit}
+  input{flex:1;min-width:0;border:1px solid #97acb6;color:inherit}
+  button{font-weight:600;background:#006f63;color:white;border:0;cursor:pointer}
+  button:hover,button:focus{background:#004f48;color:white}
+  ul{list-style:none;padding:0;margin:28px 0}
+  li{padding:14px 0;border-bottom:1px solid #dce4e6}
+  li span{min-width:0;overflow-wrap:anywhere}
+  li button{font-size:15px;color:#8e3722;background:#f9eee9;padding:8px 14px}
+  p{margin:30px 0;color:#53676e}
+  footer{color:#445965;font-size:16px;flex-wrap:wrap}
+  a{color:#006b61;text-underline-offset:4px}
+  @media(max-width:480px){form.add{flex-direction:column;align-items:stretch}header{font-size:11px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>INTEGRACIÓN CONTINUA <span>FLASK + REDIS</span></header>
+  <h1>Mis tareas</h1>
+  <label for="titulo">Nueva tarea</label>
+  <form class="add" method="post" action="/tareas">
+    <input id="titulo" name="titulo" maxlength="120" required placeholder="¿Qué necesitas hacer?">
+    <button>Agregar</button>
+  </form>
+  {% if tasks %}
+  <ul>
+  {% for task in tasks %}
+    <li><span>{{ task.title }}</span>
+      <form method="post" action="/tareas/{{ task.id }}/eliminar">
+        <button aria-label="Eliminar tarea">Eliminar</button>
+      </form>
+    </li>
+  {% endfor %}
+  </ul>
+  {% else %}
+  <p>Aún no tienes tareas. Agrega la primera.</p>
+  {% endif %}
+  <footer>{{ tasks|length }} {{ 'tarea guardada' if tasks|length == 1 else 'tareas guardadas' }}
+    <a href="/salud">Verificar conexión</a></footer>
+</main>
+</body>
+</html>
