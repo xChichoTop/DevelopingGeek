@@ -1,0 +1,54 @@
+web-1  | [2026-12-28 16:28:30 +0000] [1] [INFO] Starting gunicorn 23.0.0
+web-1  | [2026-12-28 16:28:30 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+web-1  | [2026-12-28 16:28:30 +0000] [1] [INFO] Using worker: sync
+web-1  | [2026-12-28 16:28:30 +0000] [7] [INFO] Booting worker with pid: 7
+web-1  | [2026-12-28 16:28:30 +0000] [8] [INFO] Booting worker with pid: 8
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:37 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:45 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:45 +0000] "GET / HTTP/1.1" 200 2028 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:45 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:45 +0000] "POST /tareas HTTP/1.1" 400 43 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:46 +0000] "POST /tareas HTTP/1.1" 400 43 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:46 +0000] "POST /tareas HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:47 +0000] "POST /tareas HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:48 +0000] "POST /tareas HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:48 +0000] "POST /tareas HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:49 +0000] "GET / HTTP/1.1" 200 2241 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:49 +0000] "POST /tareas HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:50 +0000] "GET / HTTP/1.1" 200 2263 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:50 +0000] "POST /tareas HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:51 +0000] "POST /tareas/e167b77864454bb486208cd80aef4920/eliminar HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:51 +0000] "GET / HTTP/1.1" 200 2028 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:51 +0000] "POST /tareas/75c8baa1a57c41ccbab54c1bceedbe48/eliminar HTTP/1.1" 303 189 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:51 +0000] "POST /tareas HTTP/1.1" 413 171 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:28:53 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:01 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:09 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:17 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:33 +0000] "GET /salud HTTP/1.1" 503 48 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:37 +0000] "GET /salud HTTP/1.1" 503 48 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:40 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:48 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:50 +0000] "GET / HTTP/1.1" 200 2261 "-" "Python-urllib/3.12"
+web-1  | 127.0.0.1 - - [28/Dec/2026:16:29:52 +0000] "GET /salud HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
+datos-1  | 1:C 28 Dec 2026 16:29:39.595 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+datos-1  | 1:C 28 Dec 2026 16:29:39.596 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+datos-1  | 1:C 28 Dec 2026 16:29:39.597 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+datos-1  | 1:C 28 Dec 2026 16:29:39.597 * Configuration loaded
+datos-1  | 1:M 28 Dec 2026 16:29:39.606 # You requested maxclients of 10000 requiring at least 10032 max file descriptors.
+datos-1  | 1:M 28 Dec 2026 16:29:39.611 # Server can't set maximum open files to 10032 because of OS error: Operation not permitted.
+datos-1  | 1:M 28 Dec 2026 16:29:39.612 # Current maximum open files is 4096. maxclients has been reduced to 4064 to compensate for low ulimit. If you need higher maxclients increase 'ulimit -n'.
+datos-1  | 1:M 28 Dec 2026 16:29:39.613 * monotonic clock: POSIX clock_gettime
+datos-1  | 1:M 28 Dec 2026 16:29:39.631 * Running mode=standalone, port=6379.
+datos-1  | 1:M 28 Dec 2026 16:29:39.640 * Server initialized
+datos-1  | 1:M 28 Dec 2026 16:29:39.644 * Reading RDB base file on AOF loading...
+datos-1  | 1:M 28 Dec 2026 16:29:39.646 * Loading RDB produced by version 7.4.12
+datos-1  | 1:M 28 Dec 2026 16:29:39.647 * RDB age 79 seconds
+datos-1  | 1:M 28 Dec 2026 16:29:39.648 * RDB memory usage when created 0.64 Mb
+datos-1  | 1:M 28 Dec 2026 16:29:39.649 * RDB is base AOF
+datos-1  | 1:M 28 Dec 2026 16:29:39.650 * Done loading RDB, keys loaded: 0, keys expired: 0.
+datos-1  | 1:M 28 Dec 2026 16:29:39.659 * DB loaded from base file appendonly.aof.1.base.rdb: 0.016 seconds
+datos-1  | 1:M 28 Dec 2026 16:29:39.664 * DB loaded from incr file appendonly.aof.1.incr.aof: 0.004 seconds
+datos-1  | 1:M 28 Dec 2026 16:29:39.664 * DB loaded from append only file: 0.022 seconds
+datos-1  | 1:M 28 Dec 2026 16:29:39.665 * Opening AOF incr file appendonly.aof.1.incr.aof on server start
+datos-1  | 1:M 28 Dec 2026 16:29:39.665 * Ready to accept connections tcp

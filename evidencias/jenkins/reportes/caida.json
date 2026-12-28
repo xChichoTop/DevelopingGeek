@@ -1,0 +1,11 @@
+{
+  "fecha_utc": "2026-12-28T16:29:29.324832+00:00",
+  "ruta": "/salud",
+  "http": 503,
+  "respuesta": {
+    "conexion_datos": "error",
+    "estado": "degradado"
+  },
+  "resultado": "APROBADA",
+  "detalle": ""
+}
